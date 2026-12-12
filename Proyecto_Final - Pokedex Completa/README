@@ -1,0 +1,122 @@
+# Pokédex Completa
+
+# Descripción del proyecto
+
+Este proyecto consiste en desarrollar una Pokédex utilizando Python y la API PokéAPI.
+
+El programa permite consultar información de diferentes Pokémon mediante su nombre, mostrar sus estadísticas principales y almacenar los datos obtenidos en archivos JSON individuales.
+
+El objetivo es aplicar el consumo de APIs, el manejo de respuestas HTTP y la persistencia de información mediante archivos.
+
+# Funcionalidades
+
+El programa permite:
+
+- Consultar Pokémon por nombre utilizando PokéAPI.
+- Obtener el nombre y número del Pokémon.
+- Mostrar su peso y tamaño.
+- Consultar sus tipos y habilidades.
+- Mostrar sus movimientos disponibles.
+- Obtener y mostrar el enlace de su imagen frontal.
+- Guardar la información obtenida en archivos JSON individuales.
+- Conservar consultas anteriores sin sobrescribir los archivos existentes.
+- Manejar errores cuando un Pokémon no existe o cuando ocurre un problema de conexión.
+
+# Tecnologías y librerías utilizadas
+
+- **Python:** lenguaje utilizado para desarrollar el programa.
+- **Requests:** permite realizar solicitudes HTTP a la API.
+- **OS:** permite verificar y crear carpetas y administrar rutas de archivos.
+- **JSON:** permite guardar la información de los Pokémon en archivos JSON.
+
+# Requisitos e instalación
+
+Es necesario contar con Python instalado y tener conexión a internet para consultar la PokéAPI.
+
+Instalar la librería Requests desde la terminal:
+
+```bash
+python3 -m pip install requests
+```
+
+Las librerías `os` y `json` forman parte de Python, por lo que no necesitan instalarse por separado.
+
+# Ejecución del programa
+
+Abrir la terminal dentro de la carpeta del proyecto y ejecutar:
+
+```bash
+python3 pokedex.py
+```
+
+El programa solicitará el nombre del Pokémon que se desea consultar.
+
+Para finalizar la ejecución, escribir:
+
+```text
+salir
+```
+
+# Consumo de la API
+
+El programa utiliza la API pública PokéAPI para consultar la información de cada Pokémon.
+
+La solicitud se realiza mediante el método HTTP GET, utilizando el nombre ingresado por el usuario para construir la dirección de consulta.
+
+Se consideran las siguientes respuestas:
+
+- **200:** consulta exitosa; se reciben los datos del Pokémon.
+- **404:** el Pokémon no fue encontrado.
+- **Timeout:** la solicitud excedió el tiempo de espera.
+- **Otros errores de conexión:** se muestra un mensaje informativo.
+
+Página oficial: https://pokeapi.co/
+
+# Almacenamiento de información
+
+Los datos obtenidos de la API se almacenan en archivos JSON individuales dentro de una carpeta llamada `pokedex`.
+
+Cada archivo contiene la información completa del Pokémon consultado.
+
+Si se consulta varias veces el mismo Pokémon, el programa genera nombres diferentes para conservar los archivos anteriores.
+
+Ejemplo:
+
+```text
+pokedex/
+├── pikachu.json
+├── pikachu_1.json
+├── charizard.json
+└── bulbasaur.json
+```
+
+# Evidencias de funcionamiento
+
+# Consulta exitosa de un Pokémon
+
+![Consulta exitosa de Gengar](evidencias/consulta_gengar_1.png)
+
+![Resultado y guardado de Gengar](evidencias/consulta_gengar_2.png)
+
+# Archivos JSON generados
+
+![Archivos JSON generados](evidencias/archivos_json.png)
+
+# Estructura del proyecto
+
+```text
+Proyecto_Final - Pokedex Completa/
+│
+├── pokedex.py
+├── README.md
+│
+├── evidencias/
+│   ├── consulta_gengar_1.png
+│   ├── consulta_gengar_2.png
+│   └── archivos_json.png
+│
+└── pokedex/
+    ├── pikachu.json
+    ├── charizard.json
+    └── gengar.json
+```
